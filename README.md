@@ -113,7 +113,17 @@ pip install -r requirements.txt
 
 ### Configuration
 
-The project reads its settings from an `.env` file in the `Internify/` folder:
+The project reads its settings from an `.env` file in the `Internify/` folder. This file is not tracked by Git — create it from the provided template:
+
+```bash
+cp Internify/.env.example Internify/.env
+```
+
+Then generate a secret key of your own and write it into the file:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
 
 ```env
 SECRET_KEY=your-secret-key
@@ -145,6 +155,7 @@ Try the platform with the accounts below — students use the **student login** 
 ## Notes
 
 - Official letter generation (`management/create_doc.py`) converts the Word template to PDF with `docx2pdf`, which relies on Microsoft Word through `pywin32` — that single feature currently works on **Windows** only. Everything else runs on any platform.
+- `Internify/.env` is intentionally kept out of version control; every environment (local, staging, production) needs its own copy with its own `SECRET_KEY`.
 - The bundled SQLite database and the demo credentials exist for demonstration purposes; generate a fresh `SECRET_KEY`, turn `DEBUG` off and use a production database before deploying.
 
 ## Screenshots
