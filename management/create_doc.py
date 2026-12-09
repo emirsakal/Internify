@@ -1,4 +1,4 @@
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 from docx2pdf import convert
 from django.conf import settings
 import os
