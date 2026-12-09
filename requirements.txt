@@ -7,7 +7,7 @@ django-crispy-forms==2.0
 django-environ==0.10.0
 docx2pdf==0.1.8
 docxcompose==1.4.0
-docxtpl==0.16.7
+docform==1.1.0
 Jinja2==3.1.2
 lxml==4.9.2
 MarkupSafe==2.1.2
